@@ -34,13 +34,13 @@ export function validateTranslation(source, answer) {
         for (const [i,names] of months.entries()) {
             const [ru,en]=names.split('|');
             text=text.replace(new RegExp(`(?<!\\p{L})(?:${ru})\\p{L}*(?!\\p{L})`,'giu'),' '+(i+1)+' ')
-                .replace(new RegExp(`\\b${en}\\b(?=\\s+\\d)|(?<=\\d\\s)${en}\\b`,'g'),' '+(i+1)+' ');
+                .replace(new RegExp(`\\b${en}\\b`,'g'),' '+(i+1)+' ');
         }
-        const scales = {'тыс':3,'тысяч':3,'thousand':3,'千':3,'万':4,'миллион':6,'млн':6,'million':6,'百万':6,'千万':7,'亿':8,'миллиард':9,'млрд':9,'billion':9,'триллион':12,'трилион':12,'trillion':12,'万亿':12};
+        const scales = {'тыс':3,'тысяч':3,'thousand':3,'千':3,'万':4,'миллион':6,'млн':6,'million':6,'百万':6,'千万':7,'亿':8,'миллиард':9,'млрд':9,'billion':9,'трлн':12,'триллион':12,'трилион':12,'trillion':12,'万亿':12};
         const result=[];
         // Skip code (checked verbatim separately). Compare values, allowing 100 тыс. = 10万.
         text=text.replace(/^```[^\n]*\r?\n[\s\S]*?^```[^\n]*$/gm,'').replace(/`[^`\r\n]+`/g,'');
-        const pattern=/(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+(?:[.,]\d+)?)(?:[ \u00a0\u202f]*(万亿|千万|百万|亿|万|千|тысяч\p{L}*|тыс\.?|миллион\p{L}*|млн\.?|миллиард\p{L}*|млрд\.?|триллион\p{L}*|трилион\p{L}*|thousand|million|billion|trillion))?/giu;
+        const pattern=/(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+(?:[.,]\d+)?)(?:[ \u00a0\u202f]*(万亿|千万|百万|亿|万|千|тысяч\p{L}*|тыс\.?|миллион\p{L}*|млн\.?|миллиард\p{L}*|млрд\.?|трлн\.?|триллион\p{L}*|трилион\p{L}*|thousand|million|billion|trillion))?/giu;
         for(const match of text.matchAll(pattern)) {
             const scale=match[2]||'';const key=Object.keys(scales).sort((a,b)=>b.length-a.length).find(k=>scale.toLowerCase().startsWith(k));
             let raw=match[1].replace(/[ \u00a0\u202f]/g,'').replace(',','.');
