@@ -5,9 +5,9 @@ description: A 4-billion-parameter network, statistical tables, and an
 date: 2026-12-04
 author: Талгат Зайниев
 source: https://github.com/talgatiko/talgatiko.github.io/blob/main/tmpl/web/ru/blog/deepseek-wtable.md
-source_sha256: 55d764bcd7b3e6d84197668cec4c9a68ec66ab430f3099901c17054e80cead91
-approval_sha256: 55d764bcd7b3e6d84197668cec4c9a68ec66ab430f3099901c17054e80cead91
-translation_source_sha256: 55d764bcd7b3e6d84197668cec4c9a68ec66ab430f3099901c17054e80cead91
+source_sha256: cad2dc0e25c635ed124e3e84aee92b922351867563813dbbe823b4a866f279ec
+approval_sha256: cad2dc0e25c635ed124e3e84aee92b922351867563813dbbe823b4a866f279ec
+translation_source_sha256: cad2dc0e25c635ed124e3e84aee92b922351867563813dbbe823b4a866f279ec
 translation_engine: Codex
 translation_model: gpt-6.1-sol
 translation_author_approval: not_claimed
@@ -60,3 +60,5 @@ These estimates assume 12 accesses per token, a drive read time of 0.1 ms, and a
 I propose starting with several small networks and tables. Compare several table sizes with the same network, then compare several network sizes with the same table. A control run with a network of the same size without tables will show their contribution. All variants and DeepSeek-V3 should be evaluated on the same benchmarks. For the table-based system, we should also measure the costs of building the bank and training, as well as generation speed with local and remote access.
 
 Such an experiment will show where increasing the table size provides more benefit than increasing the network size, and whether it is worth scaling the system to 4 billion parameters and the full bank.
+
+[Follow-up: how much it costs to build tables from open corpora](/en/blog/wtable-open-corpora/).
