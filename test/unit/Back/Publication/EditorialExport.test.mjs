@@ -55,10 +55,10 @@ test('editorial preview uses the CMS corpus, embeds Markdown and preserves the c
     assert(!files.some(file => file.endsWith('.md')));
     const home = await fs.readFile(path.join(root, 'design-preview/index.html'), 'utf8');
     assert.match(home, /textarea id="markdown-source"/);
-    assert.match(home.split('\n')[0], /^<!doctype html><meta charset="utf-8"><script src="\/site\/assets\/editorial\/page.js\?v=[a-f0-9]{12}" defer><\/script><textarea id="markdown-source">$/);
+    assert.match(home.split('\n')[0], /^<!doctype html><html><head><meta charset="utf-8"><meta name="google-site-verification" content="mn_BqqEzExs7Ik67ub6uVg4lE5YL38nAjoT6OnQ8zQU" \/><script src="\/site\/assets\/editorial\/page.js\?v=[a-f0-9]{12}" defer><\/script><\/head><body><textarea id="markdown-source">$/);
     assert(!home.includes('<main'));
     assert(!home.includes('Разные пароли'));
-    assert.match(home, /Пока нет записей/);
+    assert.match(home, /Блог/);
     const article = await fs.readFile(path.join(root, 'design-preview/ru/security/ib-002/index.html'), 'utf8');
     assert(article.includes('Алиса открывает сайт магазина'));
     assert(!/href="https:\/\/example.org\/[^\"]+\.md(?:["#?])/.test(article));

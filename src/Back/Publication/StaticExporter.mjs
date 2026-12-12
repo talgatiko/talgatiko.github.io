@@ -267,6 +267,9 @@ export default class StaticExporter {
                         /** @param {string} value */
                         const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
                         html = `<!doctype html><meta charset="utf-8"><script src="${siteBasePath}/assets/editorial/page.js?v=${assetRevision}" defer></script><textarea id="markdown-source">\n${escape(embeddedMarkdown)}\n</textarea>\n`;
+                        if (item.locale === '' && item.route === 'index') {
+                            html = `<!doctype html><html><head><meta charset="utf-8"><meta name="google-site-verification" content="mn_BqqEzExs7Ik67ub6uVg4lE5YL38nAjoT6OnQ8zQU" /><script src="${siteBasePath}/assets/editorial/page.js?v=${assetRevision}" defer></script></head><body><textarea id="markdown-source">\n${escape(embeddedMarkdown)}\n</textarea></body></html>\n`;
+                        }
                     }
                     const outputPaths = htmlPaths(item.locale, item.route);
                     for (const [index, name] of (designPreview ? outputPaths.slice(0, 1) : outputPaths).entries()) {
