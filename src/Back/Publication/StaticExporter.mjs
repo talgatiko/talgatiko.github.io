@@ -167,7 +167,7 @@ export default class StaticExporter {
             const baseUrl = getBaseUrl();
             const siteBasePath = new URL(baseUrl).pathname.replace(/\/+$/, '');
             const assetRevision = editorial ? createHash('sha256').update(Buffer.concat(await Promise.all(
-                ['page.js', 'chrome.js', 'site.css'].map(name => fs.readFile(path.join(root, 'design/editorial/assets', name)))
+                ['page.js', 'chrome.js', 'site.css', 'vendor/katex/katex.min.js', 'vendor/katex/auto-render.min.js', 'vendor/katex/katex.min.css'].map(name => fs.readFile(path.join(root, 'design/editorial/assets', name)))
             ))).digest('hex').slice(0, 12) : '';
             const dist = path.resolve(root, designPreview ? 'design-preview' : 'dist');
             if (!dist.startsWith(`${root}${path.sep}`)) throw new Error('Static export destination escapes the application root.');

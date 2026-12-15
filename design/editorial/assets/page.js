@@ -32,7 +32,7 @@
     });
     async function start() {
         const markdownURL = new URL('vendor/marked.js', assets).href;
-        window.texme = {renderOnLoad: false, style: 'none', useMathJax: false, protectMath: false, markdownURL};
+        window.texme = {renderOnLoad: false, style: 'none', useMathJax: false, protectMath: true, markdownURL};
         // TeXMe initializes its parser by loading Marked. Explicit load events
         // avoid renderPage/window.load ordering differences in deferred scripts.
         const ready = new Promise((resolve, reject) => {
@@ -48,8 +48,16 @@
         });
         await load('vendor/texme.js');
         await ready;
-        // TeXMe.render keeps the surrounding publication chrome in place.
+        // TeXMe protects TeX while Marked converts Markdown; KaTeX emits HTML and MathML.
+        const mathCss = document.createElement('link'); mathCss.rel = 'stylesheet';
+        mathCss.href = new URL('vendor/katex/katex.min.css', assets).href + revision; document.head.append(mathCss);
+        await load('vendor/katex/katex.min.js');
+        await load('vendor/katex/auto-render.min.js');
         reader.innerHTML = window.texme.render(source);
+        window.renderMathInElement(reader, {delimiters: [
+            {left: '\\[', right: '\\]', display: true},
+            {left: '\\(', right: '\\)', display: false},
+        ], throwOnError: false});
         document.getElementById('source-details').append(input);
         document.documentElement.dataset.rendered = 'true';
         const used = new Set([...document.querySelectorAll('[id]')].map(element => element.id));
