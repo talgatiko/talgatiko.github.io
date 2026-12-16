@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {readSource} from './translation-stage.mjs';
 
-export const normalize = text => text.replace(/\r\n/g,'\n').trim().normalize('NFC');
+export const normalize = text => text.replace(/\r\n/g,'\n').trim().normalize('NFC').replaceAll('https://talgatiko.github.io/','/');
 const hash = text => createHash('sha256').update(normalize(text)).digest('hex');
 const titleKey = title => title.trim().normalize('NFC').toLowerCase();
 export function embeddedMarkdown(html) {
