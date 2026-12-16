@@ -6,8 +6,8 @@ description: Можно ли отделить механизм мышления 
 date: 2026-12-15
 author: Талгат Зайниев
 source: https://github.com/talgatiko/talgatiko.github.io/blob/main/tmpl/web/ru/blog/how-small-can-ai-be-with-all-knowledge.md
-source_sha256: bf6454cee91eaddb1dabfcdaa96d6d4d789bd0582b5803cbc495bf33440b728e
-approval_sha256: bf6454cee91eaddb1dabfcdaa96d6d4d789bd0582b5803cbc495bf33440b728e
+source_sha256: 9529c63df6ee99714f07098acfec2d34f17da51475a7a30c1a5bdc004c3e56ee
+approval_sha256: 9529c63df6ee99714f07098acfec2d34f17da51475a7a30c1a5bdc004c3e56ee
 ---
 # Насколько малым может быть искусственный интеллект, если ему доступны все знания?
 
@@ -207,3 +207,17 @@ T(S,x,R(I(x))) < T(L,x),
 И тогда вполне может оказаться, что вычислительных возможностей обычного персонального компьютера будет достаточно для работы искусственного интеллекта, сопоставимого по своим интеллектуальным возможностям с современными флагманскими моделями, для эксплуатации которых сегодня используются огромные вычислительные центры.
 
 В конечном счёте увеличение объёма библиотеки не требует увеличения размера человеческого мозга.
+
+## Статьи цикла LT-LM
+
+- [Можно ли отделить знания нейросети от её вычислительной части?](https://talgatiko.github.io/ru/blog/lt-lm-separate-knowledge/)
+- [Сколько знаний нейросети можно вынести в таблицы?](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-tables/)
+- [Можно ли воспользоваться знаниями DeepSeek, создав собственную маленькую нейросеть?](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/)
+- [Нейросеть, которая помещается в регистрах видеопроцессора](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/)
+- [Тысяча токенов в секунду на домашней видеокарте](https://talgatiko.github.io/ru/blog/lt-lm-home-speed/)
+- [Можно ли ускорить обучение нейросетей в сотни раз?](https://talgatiko.github.io/ru/blog/lt-lm-training/)
+- [Терабайты знаний и сотни пользователей. Сервер искусственного интеллекта](https://talgatiko.github.io/ru/blog/lt-lm-multiclient-server/)
+- [А нужна ли нейросети сама нейросеть?](https://talgatiko.github.io/ru/blog/lt-lm-neural-processor/)
+- [Банки знаний и интеллектуальных способностей как самостоятельная индустрия](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-banks/)
+
+[Программа экспериментов](https://talgatiko.github.io/ru/blog/lt-lm-experiments/) · [Оглавление цикла](https://talgatiko.github.io/ru/blog/lt-lm-series/)
