@@ -213,14 +213,14 @@ Ultimately, increasing the size of a library does not require increasing the siz
 
 ## Articles in the LT-LM Series
 
-- [Can a Neural Network’s Knowledge Be Separated from Its Computational Component?](https://talgatiko.github.io/ru/blog/lt-lm-separate-knowledge/)
-- [How Much of a Neural Network’s Knowledge Can Be Moved into Tables?](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-tables/)
-- [Can We Use DeepSeek’s Knowledge by Creating Our Own Small Neural Network?](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/)
-- [A Neural Network That Fits in GPU Registers](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/)
-- [A Thousand Tokens per Second on a Home Graphics Card](https://talgatiko.github.io/ru/blog/lt-lm-home-speed/)
-- [Can Neural Network Training Be Sped Up Hundreds of Times?](https://talgatiko.github.io/ru/blog/lt-lm-training/)
-- [Terabytes of Knowledge and Hundreds of Users. An Artificial Intelligence Server](https://talgatiko.github.io/ru/blog/lt-lm-multiclient-server/)
-- [Does a Neural Network Even Need the Neural Network Itself?](https://talgatiko.github.io/ru/blog/lt-lm-neural-processor/)
-- [Banks of Knowledge and Intellectual Capabilities as an Industry in Their Own Right](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-banks/)
+- [Can a Neural Network’s Knowledge Be Separated from Its Computational Component?](https://talgatiko.github.io/en/blog/lt-lm-separate-knowledge/)
+- [How Much of a Neural Network’s Knowledge Can Be Moved into Tables?](https://talgatiko.github.io/en/blog/lt-lm-knowledge-tables/)
+- [Can We Use DeepSeek’s Knowledge by Creating Our Own Small Neural Network?](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/)
+- [A Neural Network That Fits in GPU Registers](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/)
+- [A Thousand Tokens per Second on a Home Graphics Card](https://talgatiko.github.io/en/blog/lt-lm-home-speed/)
+- [Can Neural Network Training Be Sped Up Hundreds of Times?](https://talgatiko.github.io/en/blog/lt-lm-training/)
+- [Terabytes of Knowledge and Hundreds of Users. An Artificial Intelligence Server](https://talgatiko.github.io/en/blog/lt-lm-multiclient-server/)
+- [Does a Neural Network Even Need the Neural Network Itself?](https://talgatiko.github.io/en/blog/lt-lm-neural-processor/)
+- [Banks of Knowledge and Intellectual Capabilities as an Industry in Their Own Right](https://talgatiko.github.io/en/blog/lt-lm-knowledge-banks/)
 
-[Experiment Program](https://talgatiko.github.io/ru/blog/lt-lm-experiments/) · [Series Contents](https://talgatiko.github.io/ru/blog/lt-lm-series/)
+[Experiment Program](https://talgatiko.github.io/en/blog/lt-lm-experiments/) · [Series Contents](https://talgatiko.github.io/en/blog/lt-lm-series/)

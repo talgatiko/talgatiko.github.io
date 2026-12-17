@@ -13,34 +13,34 @@ translation_author_approval: not_claimed
 ---
 # How to Test the LT-LM Hypothesis
 
-*Appendix to the [series of nine articles](https://talgatiko.github.io/ru/blog/lt-lm-series/)*
+*Appendix to the [series of nine articles](https://talgatiko.github.io/en/blog/lt-lm-series/)*
 
-In the [original problem statement](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/), a small network has access to all the necessary information except a ready-made solution. We need to determine which form of knowledge representation would let it produce an answer of comparable quality in less time.
+In the [original problem statement](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/), a small network has access to all the necessary information except a ready-made solution. We need to determine which form of knowledge representation would let it produce an answer of comparable quality in less time.
 
 The first twenty experiments test individual parts of this idea. Their numbers let readers find the description of each experiment regardless of the order in which they read the articles. To begin with, I would investigate in parallel whether the GPU can complete the required number of passes in a millisecond (experiment 1) and whether the network can connect two new facts after the core has been frozen (experiment 2).
 
 | No. | What we are testing | Article |
 |---:|---|---|
-| 1 | [Whether weights remain in registers](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/#experiment-1) | 4 |
-| 2 | [Whether a bank can convey a new fact to a frozen network](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/#experiment-2) | 3 |
-| 3 | [How the network selects a row](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/#experiment-3) | 4 |
-| 4 | [What additional passes contribute](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/#experiment-4) | 4 |
-| 5 | [What each additional gigabyte contributes](https://talgatiko.github.io/ru/blog/lt-lm-training/#experiment-5) | 6 |
-| 6 | [How far the core can be reduced](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/#experiment-6) | 4 |
-| 7 | [How to keep cores and banks compatible](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/#experiment-7) | 3 |
-| 8 | [What work to assign to a row and when to end the search](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/#experiment-8) | 4 |
-| 9 | [Whether the network can populate several banks on its own](https://talgatiko.github.io/ru/blog/lt-lm-training/#experiment-9) | 6 |
-| 10 | [A dense network with DeepSeek banks](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/#experiment-10) | 3 |
-| 11 | [Whether entries retain their meaning after the core is replaced](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-banks/#experiment-11) | 9 |
-| 12 | [How to choose the processor architecture](https://talgatiko.github.io/ru/blog/lt-lm-neural-processor/#experiment-12) | 8 |
-| 13 | [How many trainable parameters the executor should retain](https://talgatiko.github.io/ru/blog/lt-lm-neural-processor/#experiment-13) | 8 |
-| 14 | [Whether a program can select the next program itself](https://talgatiko.github.io/ru/blog/lt-lm-neural-processor/#experiment-14) | 8 |
-| 15 | [What program size pays off](https://talgatiko.github.io/ru/blog/lt-lm-home-speed/#experiment-15) | 5 |
-| 16 | [How depth changes the balance between memory and computation](https://talgatiko.github.io/ru/blog/lt-lm-training/#experiment-16) | 6 |
-| 17 | [A whole matrix or shared components](https://talgatiko.github.io/ru/blog/lt-lm-neural-processor/#experiment-17) | 8 |
-| 18 | [Whether a permanent core will emerge on its own](https://talgatiko.github.io/ru/blog/lt-lm-home-speed/#experiment-18) | 5 |
-| 19 | [Whether a solution method can be transferred to another network](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-banks/#experiment-19) | 9 |
-| 20 | [Whether the network can reduce its own workload](https://talgatiko.github.io/ru/blog/lt-lm-training/#experiment-20) | 6 |
+| 1 | [Whether weights remain in registers](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/#experiment-1) | 4 |
+| 2 | [Whether a bank can convey a new fact to a frozen network](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/#experiment-2) | 3 |
+| 3 | [How the network selects a row](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/#experiment-3) | 4 |
+| 4 | [What additional passes contribute](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/#experiment-4) | 4 |
+| 5 | [What each additional gigabyte contributes](https://talgatiko.github.io/en/blog/lt-lm-training/#experiment-5) | 6 |
+| 6 | [How far the core can be reduced](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/#experiment-6) | 4 |
+| 7 | [How to keep cores and banks compatible](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/#experiment-7) | 3 |
+| 8 | [What work to assign to a row and when to end the search](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/#experiment-8) | 4 |
+| 9 | [Whether the network can populate several banks on its own](https://talgatiko.github.io/en/blog/lt-lm-training/#experiment-9) | 6 |
+| 10 | [A dense network with DeepSeek banks](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/#experiment-10) | 3 |
+| 11 | [Whether entries retain their meaning after the core is replaced](https://talgatiko.github.io/en/blog/lt-lm-knowledge-banks/#experiment-11) | 9 |
+| 12 | [How to choose the processor architecture](https://talgatiko.github.io/en/blog/lt-lm-neural-processor/#experiment-12) | 8 |
+| 13 | [How many trainable parameters the executor should retain](https://talgatiko.github.io/en/blog/lt-lm-neural-processor/#experiment-13) | 8 |
+| 14 | [Whether a program can select the next program itself](https://talgatiko.github.io/en/blog/lt-lm-neural-processor/#experiment-14) | 8 |
+| 15 | [What program size pays off](https://talgatiko.github.io/en/blog/lt-lm-home-speed/#experiment-15) | 5 |
+| 16 | [How depth changes the balance between memory and computation](https://talgatiko.github.io/en/blog/lt-lm-training/#experiment-16) | 6 |
+| 17 | [A whole matrix or shared components](https://talgatiko.github.io/en/blog/lt-lm-neural-processor/#experiment-17) | 8 |
+| 18 | [Whether a permanent core will emerge on its own](https://talgatiko.github.io/en/blog/lt-lm-home-speed/#experiment-18) | 5 |
+| 19 | [Whether a solution method can be transferred to another network](https://talgatiko.github.io/en/blog/lt-lm-knowledge-banks/#experiment-19) | 9 |
+| 20 | [Whether the network can reduce its own workload](https://talgatiko.github.io/en/blog/lt-lm-training/#experiment-20) | 6 |
 | 21 | [How core size depends on the form of knowledge representation](#experiment-21) | Appendix |
 
 <a id="experiment-21"></a>
@@ -89,4 +89,4 @@ For each representation and task class, we will find the smallest of the tested 
 
 We will then increase the number of cities tenfold while keeping the complexity of each question unchanged. Will we need a larger core, or will expanding the bank be enough? This would let us test the main hypothesis that the size of the computational component is independent of the amount of accumulated knowledge.
 
-[Back to the table of contents](https://talgatiko.github.io/ru/blog/lt-lm-series/)
+[Back to the table of contents](https://talgatiko.github.io/en/blog/lt-lm-series/)

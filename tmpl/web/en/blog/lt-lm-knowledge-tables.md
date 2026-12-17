@@ -120,6 +120,6 @@ We can start with a much more accessible question. An open model already has a t
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [Can We Use DeepSeek’s Knowledge by Creating Our Own Small Neural Network?](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/)
+Next — [Can We Use DeepSeek’s Knowledge by Creating Our Own Small Neural Network?](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/)

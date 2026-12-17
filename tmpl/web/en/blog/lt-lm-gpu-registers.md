@@ -142,7 +142,7 @@ We could compute the address immediately after updating the state. Information a
 | Compute the address in parallel with row processing | On the third read | The second request has already been determined from the previous state |
 | Predict the address in advance and check it after updating the state | On the second read | A misprediction requires an additional read |
 
-In the last version, the network uses one row per pass but may request two. In the [speed estimate](https://talgatiko.github.io/ru/blog/lt-lm-home-speed/), I will separately estimate how much time a correct prediction could save.
+In the last version, the network uses one row per pass but may request two. In the [speed estimate](https://talgatiko.github.io/en/blog/lt-lm-home-speed/), I will separately estimate how much time a correct prediction could save.
 
 ## How to Teach the Network to Select an Address
 
@@ -252,6 +252,6 @@ And if the version with weights in the L2 cache turns out to be the fastest, we 
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [A Thousand Tokens per Second on a Home GPU](https://talgatiko.github.io/ru/blog/lt-lm-home-speed/)
+Next — [A Thousand Tokens per Second on a Home GPU](https://talgatiko.github.io/en/blog/lt-lm-home-speed/)

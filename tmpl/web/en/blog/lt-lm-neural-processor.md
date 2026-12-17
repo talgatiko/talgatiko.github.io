@@ -19,7 +19,7 @@ At first, I wanted to keep a billion continuously active parameters in a languag
 
 But where should I stop? If a fragment of a neural network can be loaded from memory, what prevents that fragment from deciding for itself which fragment to call next?
 
-In the [introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/), I asked how small a network could be if it knew nothing but could think. Until now, I assumed that it would at least have to learn how to choose its next action and store that ability in its own weights. Now I want to test that assumption too. Could the method of choosing itself be stored in the bank?
+In the [introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/), I asked how small a network could be if it knew nothing but could think. Until now, I assumed that it would at least have to learn how to choose its next action and store that ability in its own weights. Now I want to test that assumption too. Could the method of choosing itself be stored in the bank?
 
 ## What Kind of Processor Would Such a Network Need?
 
@@ -111,7 +111,7 @@ In this case, there are two different counters. One shows how many memory access
 
 ## Where I Would Start
 
-In [Experiment 6](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/), I varied the number of reused weights from 2.9 to 23.2 million. Now I will try to find out which of its own weights the executor can do without if it is allowed to load entire programs from memory.
+In [Experiment 6](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/), I varied the number of reused weights from 2.9 to 23.2 million. Now I will try to find out which of its own weights the executor can do without if it is allowed to load entire programs from memory.
 
 <a id="experiment-13"></a>
 
@@ -151,6 +151,6 @@ This could be a way to discover the continuously active part of the network expe
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [Banks of Knowledge and Intellectual Abilities as an Industry in Their Own Right](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-banks/)
+Next — [Banks of Knowledge and Intellectual Abilities as an Industry in Their Own Right](https://talgatiko.github.io/en/blog/lt-lm-knowledge-banks/)

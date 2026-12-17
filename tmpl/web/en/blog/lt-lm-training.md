@@ -70,7 +70,7 @@ Rounding can also change the address of the next read. During training, we can s
 
 ## Checks before a large run
 
-Let us return to the [Alvera experiment](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/). After each stage of bank expansion, we will check whether the network learned about the relocation of the capital while retaining its ability to answer questions about the former capital and the populations of both cities.
+Let us return to the [Alvera experiment](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/). After each stage of bank expansion, we will check whether the network learned about the relocation of the capital while retaining its ability to answer questions about the former capital and the populations of both cities.
 
 <a id="experiment-5"></a>
 
@@ -147,7 +147,7 @@ This is where the network writing entries on its own becomes especially interest
 
 ## When the network writes entries itself
 
-In the [article on table memory](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-tables/), I examined how memory changes when new text appears. Let us return to the documentation. For the network to call the function correctly tomorrow, is reading the notice about the change in time units once today enough?
+In the [article on table memory](https://talgatiko.github.io/en/blog/lt-lm-knowledge-tables/), I examined how memory changes when new text appears. Let us return to the documentation. For the network to call the function correctly tomorrow, is reading the notice about the change in time units once today enough?
 
 In Micro, I want to teach the core to determine what information to save, what area it belongs to, and how to find it later, even if the question is worded very differently. Will it be possible to create a few useful entries after reading a document and save on presenting the text repeatedly and recalculating weights?
 
@@ -177,6 +177,6 @@ When I return to the library a month later, I will give the network two projects
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [Terabytes of knowledge and hundreds of users. An artificial intelligence server](https://talgatiko.github.io/ru/blog/lt-lm-multiclient-server/)
+Next — [Terabytes of knowledge and hundreds of users. An artificial intelligence server](https://talgatiko.github.io/en/blog/lt-lm-multiclient-server/)

@@ -161,6 +161,6 @@ I would start the stopwatch when both systems receive the question and stop it w
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [Can Neural Network Training Be Sped Up Hundreds of Times?](https://talgatiko.github.io/ru/blog/lt-lm-training/)
+Next — [Can Neural Network Training Be Sped Up Hundreds of Times?](https://talgatiko.github.io/en/blog/lt-lm-training/)

@@ -94,7 +94,7 @@ We store one bank in RAM for the entire server. On each RTX 5090, we will place 
 
 With 256 clients, each card handles 32 conversations. At 256 bytes of KV per position and a context of 8 192 tokens, that is 64 MiB of history per card. Even if all 32 conversations grow to a million tokens each, they will occupy 8.192 GB. Spare GPU memory can be used to cache popular rows.
 
-For the first calculation, we will send all requests to RAM. A card can [read mapped host memory from a CUDA kernel](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#zero-copy). We will retain the [home system's budget](https://talgatiko.github.io/ru/blog/lt-lm-home-speed/) of 15 μs per pass, including reading a row from GPU memory. Suppose moving the bank to RAM adds 5 μs to each pass. This is additional latency that includes waiting for the last fragment of the row. At 64 passes, we get **40 + 64 × (15 + 5) = 1 320 μs per token**. One worker produces about 758 tokens/s, and all sixteen produce about 12 121 tokens/s.
+For the first calculation, we will send all requests to RAM. A card can [read mapped host memory from a CUDA kernel](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#zero-copy). We will retain the [home system's budget](https://talgatiko.github.io/en/blog/lt-lm-home-speed/) of 15 μs per pass, including reading a row from GPU memory. Suppose moving the bank to RAM adds 5 μs to each pass. This is additional latency that includes waiting for the last fragment of the row. At 64 passes, we get **40 + 64 × (15 + 5) = 1 320 μs per token**. One worker produces about 758 tokens/s, and all sixteen produce about 12 121 tokens/s.
 
 ## How Many Tokens Each Micro Client Will Receive
 
@@ -150,6 +150,6 @@ In the last test, I am interested in how many people can simultaneously receive 
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [Does a Neural Network Need the Neural Network Itself?](https://talgatiko.github.io/ru/blog/lt-lm-neural-processor/)
+Next — [Does a Neural Network Need the Neural Network Itself?](https://talgatiko.github.io/en/blog/lt-lm-neural-processor/)

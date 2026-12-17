@@ -43,7 +43,7 @@ This choice has another advantage. Before the first training step, we can give t
 
 ## How to set up the experiment
 
-I would first test the principle in a small artificial world. Then I would move on to Flash’s tables. I would leave the strictest test until last: connecting several banks the student has never seen at the same time. The experiment numbers correspond to the [overall research program](https://talgatiko.github.io/ru/blog/lt-lm-experiments/).
+I would first test the principle in a small artificial world. Then I would move on to Flash’s tables. I would leave the strictest test until last: connecting several banks the student has never seen at the same time. The experiment numbers correspond to the [overall research program](https://talgatiko.github.io/en/blog/lt-lm-experiments/).
 
 <a id="experiment-2"></a>
 
@@ -79,7 +79,7 @@ I would make sure the checks cover document beginnings, short phrases, spaces, d
 
 **How to build the student.** We will use Flash’s text component as a template. We will retain attention to the preceding context and two memory connection points, replace the expert layers with dense ones, and repeat the shared block several times. At each connection point, a trainable projection converts the retrieved vectors into the student’s representation. The network’s current state will determine how much of the result to add to the activations. We will compare one, two, and four passes using the same weights for the repeated block.
 
-In standard Engram, addresses depend on tokens. As long as the position stays the same, we can select 48 rows once, keep them on the GPU, and determine their contribution anew on every pass. Reusing these vectors requires no further reads from RAM. Looking up a different entry based on Micro’s intermediate state is tested separately in [experiments 3 and 4](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/).
+In standard Engram, addresses depend on tokens. As long as the position stays the same, we can select 48 rows once, keep them on the GPU, and determine their contribution anew on every pass. Reusing these vectors requires no further reads from RAM. Looking up a different entry based on Micro’s intermediate state is tested separately in [experiments 3 and 4](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/).
 
 ## DeepSeek’s four roles
 
@@ -148,6 +148,6 @@ To begin with, it is enough for one small network to benefit from the large memo
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [A neural network that fits in GPU registers](https://talgatiko.github.io/ru/blog/lt-lm-gpu-registers/)
+Next — [A neural network that fits in GPU registers](https://talgatiko.github.io/en/blog/lt-lm-gpu-registers/)

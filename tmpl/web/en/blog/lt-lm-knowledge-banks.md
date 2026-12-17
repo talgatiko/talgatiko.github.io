@@ -93,7 +93,7 @@ For these parts to work together, agreeing on how many numbers fit in a row is n
 
 ## What can already be tested
 
-In the [proposed experiment with DeepSeek tables](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/), I plan to train the receiving network to read another network's records. Now I want to change the order of events. First, the customer installs a core. A year later, an independent developer releases a bank, and the customer can immediately test it on their own computer.
+In the [proposed experiment with DeepSeek tables](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/), I plan to train the receiving network to read another network's records. Now I want to change the order of events. First, the customer installs a core. A year later, an independent developer releases a bank, and the customer can immediately test it on their own computer.
 
 <a id="experiment-19"></a>
 
@@ -148,13 +148,13 @@ And ten years from now, I will open an old project and ask why we made that part
 
 ## How small can artificial intelligence really be?
 
-At the [beginning of this study](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/), I asked how small a neural network could be if it had access to all the knowledge it needed. Now I would propose giving it the same task with three different libraries.
+At the [beginning of this study](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/), I asked how small a neural network could be if it had access to all the knowledge it needed. Now I would propose giving it the same task with three different libraries.
 
 The first contains the results of all censuses and the decisions of city councils. In the second, someone has already reconstructed each city's boundaries by year. The third also stores a learned method for recalculating the population. None contains a ready-made answer to my question.
 
 How large a network would be needed in each of the three cases to correctly answer, in a second, how much the city's population has grown? And if tomorrow I ask about another city, how much of today's work will it have to repeat?
 
-Perhaps there is no single answer to the question of the minimum complexity of a thinking mechanism. It also depends on how much of the work we have already done while preparing knowledge for use. This is the relationship I propose measuring in the [final experiment](https://talgatiko.github.io/ru/blog/lt-lm-experiments/#experiment-21).
+Perhaps there is no single answer to the question of the minimum complexity of a thinking mechanism. It also depends on how much of the work we have already done while preparing knowledge for use. This is the relationship I propose measuring in the [final experiment](https://talgatiko.github.io/en/blog/lt-lm-experiments/#experiment-21).
 
 If it becomes possible to store methods for choosing subsequent actions in memory as well, we could arrive at a universal neural processor whose trained parameters all belong to connected banks. Processor developers could then improve computational devices, core developers could improve methods of reasoning, and bank publishers could improve knowledge and learned working techniques. And each of us would have something to transfer to the next computer.
 
@@ -164,4 +164,4 @@ Now I would like to find out how small a brain capable of using that entire libr
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)

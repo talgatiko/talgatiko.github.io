@@ -23,7 +23,7 @@ If I remind the neural network of this, it will most likely suggest comparing th
 
 I would like to be able to ask my home computer the same question a year from now, after connecting it to the latest census results. I would like the information about the city’s boundaries, which we once worked so hard to find, to be retained. And I would like to do this without having to replace the entire neural network every time.
 
-In [the article “How Small Can Artificial Intelligence Be If It Has Access to All Knowledge?”](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/), I posed two questions. What is the simplest mechanism capable of reasoning if it has access to all the information it needs? And in what form would it be easiest for that mechanism to receive the information?
+In [the article “How Small Can Artificial Intelligence Be If It Has Access to All Knowledge?”](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/), I posed two questions. What is the simplest mechanism capable of reasoning if it has access to all the information it needs? And in what form would it be easiest for that mechanism to receive the information?
 
 Take those same censuses. We could give the network thousands of pages describing city boundaries. We could prepare a table listing which settlements belonged to the city in each year. Or we could teach the network once how to bring two censuses to a common set of boundaries and save that calculation method. Which option would let us use the smallest network and get the right answer faster? In all three cases, it would still have to calculate the percentage growth itself.
 
@@ -89,7 +89,7 @@ I would like to get an updated census bank from it. A local archive could mainta
 
 For me, this goal is just as important as speed. If every publisher has to arrange further training with the neural network’s developer to release its own bank, updating these parts of the system independently will be difficult.
 
-[XMemTransfer](https://arxiv.org/abs/2608.17050) succeeded in transferring trained memory between models. In [the third article](https://talgatiko.github.io/ru/blog/lt-lm-deepseek-memory/), I will examine the conditions under which this can already be done without additional training.
+[XMemTransfer](https://arxiv.org/abs/2608.17050) succeeded in transferring trained memory between models. In [the third article](https://talgatiko.github.io/en/blog/lt-lm-deepseek-memory/), I will examine the conditions under which this can already be done without additional training.
 
 I would test whether two banks from different publishers could work together this way. I would freeze the core and the reading module. I would give both groups the same format specification, one group the census results, and the other the boundary documents. Then I would ask a question that neither bank could answer on its own.
 
@@ -115,6 +115,6 @@ And see whether the new neural network remembers the settlements.
 
 ---
 
-[Introduction](https://talgatiko.github.io/ru/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/ru/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/ru/blog/lt-lm-experiments/)
+[Introduction](https://talgatiko.github.io/en/blog/how-small-can-ai-be-with-all-knowledge/) · [All Articles](https://talgatiko.github.io/en/blog/lt-lm-series/) · [Experiments](https://talgatiko.github.io/en/blog/lt-lm-experiments/)
 
-Next — [How Much of a Neural Network’s Knowledge Can Be Moved into Tables?](https://talgatiko.github.io/ru/blog/lt-lm-knowledge-tables/)
+Next — [How Much of a Neural Network’s Knowledge Can Be Moved into Tables?](https://talgatiko.github.io/en/blog/lt-lm-knowledge-tables/)
