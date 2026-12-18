@@ -17,7 +17,7 @@ export async function finalize(manifestFile,{execute=false,publish=false,languag
     const locale=manifest.base_language||'ru';
     if(!['ru','en','zh'].includes(locale))throw new Error('Unsupported base language');
     if(language&&(!['en','zh'].includes(language)||language===locale))throw new Error('Unsupported translation language');
-    if(!/^(?:(?:blog|it|security)\/[A-Za-z0-9_-]+|NSK\/texts\/[A-Za-z0-9_-]+)$/.test(manifest.route))throw new Error('Invalid publication route');
+    if(!/^(?:(?:blog|it|ai|security)\/[A-Za-z0-9_-]+|NSK\/texts\/[A-Za-z0-9_-]+)$/.test(manifest.route))throw new Error('Invalid publication route');
     for(const key of ['title','description','date','author','source'])if(typeof source.metadata?.[key]!=='string'||!source.metadata[key])throw new Error('Missing publication metadata: '+key);
     // An unspecified license is omitted, never silently chosen for the author.
     if(source.metadata.license==null)delete source.metadata.license;

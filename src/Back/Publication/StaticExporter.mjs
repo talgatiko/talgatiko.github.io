@@ -200,7 +200,8 @@ export default class StaticExporter {
                 if (!htmlItems.some(item => item.locale === '' && item.route === 'index')) {
                     throw new Error('A valid neutral home publication is required for static export.');
                 }
-                if (editorial) htmlItems = editorialItems(htmlItems, routing, baseUrl);
+                const aiRedirects = editorial ? JSON.parse(await fs.readFile(path.join(root, 'discovery/ai-redirects.json'), 'utf8')) : {};
+                if (editorial) htmlItems = editorialItems(htmlItems, routing, baseUrl, aiRedirects);
 
                 const results = [];
                 /** @type {Record<string, any>} */
@@ -281,6 +282,13 @@ export default class StaticExporter {
                     }
                 }
 
+                if (editorial) for (const [oldPath, newPath] of Object.entries(aiRedirects)) {
+                    if (!htmlItems.some(item => new URL(absoluteUrl(baseUrl, item.route, item.locale)).pathname === newPath)) throw new Error(`Missing redirect target: ${newPath}`);
+                    const canonical = new URL(newPath, baseUrl).href;
+                    const redirectHtml = `<!doctype html><meta charset="utf-8"><link rel="canonical" href="${canonical}"><script src="${siteBasePath}/assets/editorial/redirect.js" data-target="${newPath}"></script><meta http-equiv="refresh" content="0;url=${newPath}"><a href="${newPath}">Continue</a>`;
+                    await write(temporary, `${oldPath.replace(/^\/+/, '')}index.html`, redirectHtml);
+                    await write(temporary, `${oldPath.replace(/^\/+|\/+$/g, '')}.html`, redirectHtml);
+                }
                 if (editorial) await write(temporary, 'assets/editorial/pages.json', JSON.stringify(pageSettings));
                 if (!editorial) {
                 const neutralByRoute = new Map();

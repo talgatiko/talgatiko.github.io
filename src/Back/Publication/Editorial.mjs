@@ -1,7 +1,7 @@
 // Literary publication projection; source documents remain unchanged.
 /** @typedef {Fl32_Cms_Back_Publication_Item & {metadata: Record<string, any>}} EditorialItem */
 /** @param {EditorialItem[]} items @param {Fl32_Cms_Back_Publication_Routing} routing @param {string} baseUrl */
-export function editorialItems(items, routing, baseUrl) {
+export function editorialItems(items, routing, baseUrl, redirects = {}) {
     /** @param {{locale: string, route: string}} item */
     const url = item => {
         const value = new URL(routing.getUrl(item).replace(/^\/+/, ''), baseUrl);
@@ -13,14 +13,22 @@ export function editorialItems(items, routing, baseUrl) {
         en: {blog: 'Blog', empty: 'No posts yet.', all: 'All blog posts'}};
     /** @param {string} locale @param {number} limit */
     const feed = (locale, limit) => {
-        const posts = items.filter(item => item.locale === locale && item.route.startsWith('blog/') && item.route !== 'blog/index')
+        const posts = items.filter(item => item.locale === locale && (item.route.startsWith('blog/') || item.route.startsWith('ai/')) && !['blog/index', 'ai/index'].includes(item.route))
             .sort((a, b) => b.metadata.date.localeCompare(a.metadata.date) || a.route.localeCompare(b.route));
         return posts.slice(0, limit).map(item => `## [${item.metadata.title.replace(/[\[\]\\]/g, '\\$&')}](${url(item)})\n\n` +
             `<time datetime="${item.metadata.date}">${item.metadata.date}</time>\n\n${item.metadata.description}\n`).join('\n') || labels[locale].empty;
     };
-    const prepared = items.map(item => ({...item}));
+    const prepared = items.map(item => {
+        const previousPath = Object.keys(redirects).find(key => redirects[key] === new URL(url(item)).pathname);
+        const metadata = {...item.metadata};
+        if (previousPath && typeof metadata.source === 'string') {
+            const oldSource = `https://github.com/talgatiko/talgatiko.github.io/blob/main/tmpl/web${previousPath.slice(0, -1)}.md`;
+            if (metadata.source === oldSource) metadata.source = `https://github.com/talgatiko/talgatiko.github.io/blob/main/tmpl/web${new URL(url(item)).pathname.slice(0, -1)}.md`;
+        }
+        return {...item, metadata};
+    });
     for (const item of prepared) {
-        if (!['NSK/index', 'NSK/catalog', 'it', 'security'].includes(item.route)) continue;
+        if (!['NSK/index', 'NSK/catalog', 'it', 'ai', 'security'].includes(item.route)) continue;
         const group = item.route.split('/')[0];
         const members = prepared.filter(other => other !== item && other.locale === item.locale && other.route.startsWith(`${group}/`));
         item.markdown = `# ${item.metadata.title}\n\n` + members.map(other =>
@@ -54,13 +62,15 @@ export function editorialItems(items, routing, baseUrl) {
         // The source corpus contains canonical links to the production domain.
         sourceLinks.set(new URL(routing.getMarkdownUrl(item).replace(/^\/+/, ''), 'https://talgatiko.github.io/').pathname, url(item));
     }
+    for (const [oldPath, newPath] of Object.entries(redirects)) sourceLinks.set(oldPath, new URL(newPath, baseUrl).href);
     for (const item of prepared) {
         item.markdown = item.markdown.replace(/^.*\[RU HTML\].*\[EN Markdown\].*(?:\r?\n|$)/gm, '')
             .replace(/^\[(?:Все статьи \/ All articles|All articles).*\[(?:English|Русский)\].*(?:\r?\n|$)/gm, '');
         /** @param {string} address */
         const rewrite = address => {
             if (address.startsWith('#')) return address;
-            const parsed = new URL(address, url(item));
+            const previousPath = Object.keys(redirects).find(key => redirects[key] === new URL(url(item)).pathname);
+            const parsed = new URL(address, previousPath ? new URL(previousPath, baseUrl) : url(item));
             const owned = parsed.origin === new URL(baseUrl).origin || parsed.origin === 'https://talgatiko.github.io';
             const replacement = owned && sourceLinks.get(parsed.pathname);
             if (replacement) return new URL(replacement).pathname + parsed.search + parsed.hash;
@@ -90,13 +100,13 @@ export function editorialData(item, items, routing, baseUrl) {
         return value.pathname;
     };
     const section = item.route.split('/')[0];
-    const nav = [['NSK/index', 'НСК', 'NSK'], ['it', 'ИТ', 'IT'], ['security', 'ИБ', 'InfoSec'], ['blog', 'Блог', 'Blog']]
+    const nav = [['NSK/index', 'НСК', 'NSK'], ['it', 'ИТ', 'IT'], ['ai', 'ИИ', 'AI'], ['security', 'ИБ', 'InfoSec'], ['blog', 'Блог', 'Blog']]
         .map(([route, ru, en]) => ({url: url(route), label: locale === 'en' ? en : ru,
             current: (route.startsWith('NSK') ? 'NSK' : route) === section}));
     const map = nav.map((entry, index) => ({...entry, pages: items.filter(other => other.locale === locale &&
-        (index === 0 ? other.route.startsWith('NSK/') : other.route === ['NSK', 'it', 'security', 'blog'][index] ||
-            other.route.startsWith(`${['NSK', 'it', 'security', 'blog'][index]}/`)))
-        .filter(other => other.route !== ['NSK/index', 'it', 'security', 'blog'][index])
+        (index === 0 ? other.route.startsWith('NSK/') : other.route === ['NSK', 'it', 'ai', 'security', 'blog'][index] ||
+            other.route.startsWith(`${['NSK', 'it', 'ai', 'security', 'blog'][index]}/`)))
+        .filter(other => other.route !== ['NSK/index', 'it', 'ai', 'security', 'blog'][index])
         .map(other => ({url: url(other.route), title: other.metadata.title}))}));
     return {navigation: nav, siteMap: map, embeddedMarkdown: item.markdown,
         isHome: item.route === 'index', isNeutral: !item.locale, humanLocale: locale,
