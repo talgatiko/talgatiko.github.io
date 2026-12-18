@@ -31,6 +31,21 @@ export function editorialItems(items, routing, baseUrl, redirects = {}) {
         if (!['NSK/index', 'NSK/catalog', 'it', 'ai', 'security'].includes(item.route)) continue;
         const group = item.route.split('/')[0];
         const members = prepared.filter(other => other !== item && other.locale === item.locale && other.route.startsWith(`${group}/`));
+        if (group === 'ai') {
+            const series = ['how-small-can-ai-be-with-all-knowledge', 'lt-lm-separate-knowledge',
+                'lt-lm-knowledge-tables', 'lt-lm-deepseek-memory', 'lt-lm-gpu-registers', 'lt-lm-home-speed',
+                'lt-lm-training', 'lt-lm-multiclient-server', 'lt-lm-neural-processor', 'lt-lm-knowledge-banks',
+                'lt-lm-experiments', 'lt-lm-series'];
+            const byRoute = new Map(members.map(member => [member.route, member]));
+            const link = member => `- [${member.metadata.title.replace(/[\[\]\\]/g, '\\$&')}](${url(member)})`;
+            const ordered = series.map(slug => byRoute.get(`ai/${slug}`)).filter(Boolean);
+            const other = members.filter(member => !series.includes(member.route.slice(3)))
+                .sort((a, b) => a.metadata.title.localeCompare(b.metadata.title, item.locale));
+            item.markdown = `# ${item.metadata.title}\n\n## ${item.locale === 'ru' ? 'Цикл LT-LM' : 'LT-LM series'}\n\n` +
+                ordered.map(link).join('\n') + `\n\n## ${item.locale === 'ru' ? 'Другие статьи' : 'Other articles'}\n\n` +
+                other.map(link).join('\n') + '\n';
+            continue;
+        }
         item.markdown = `# ${item.metadata.title}\n\n` + members.map(other =>
             `- [${other.metadata.title.replace(/[\[\]\\]/g, '\\$&')}](${url(other)})`).join('\n') + '\n';
         if (group === 'NSK') item.markdown += `\n- [${item.locale === 'ru' ? 'Вопросы и ответы' : 'Questions and answers'}](${url({locale: item.locale, route: 'NSK/texts/nsk-003'})}#faq)\n`;
